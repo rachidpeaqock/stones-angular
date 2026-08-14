@@ -1,0 +1,35 @@
+{
+  "name": "milestone-command",
+  "version": "1.0.0",
+  "description": "Milestone Command — standalone milestone system of record for mega industrial projects. Angular 20 + Ionic 8.",
+  "author": "Milestone Command",
+  "homepage": "https://github.com/rachidpeaqock/stones",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "ionic:serve": "ionic serve"
+  },
+  "private": true,
+  "dependencies": {
+    "@angular/common": "^20.0.0",
+    "@angular/compiler": "^20.0.0",
+    "@angular/core": "^20.0.0",
+    "@angular/forms": "^20.0.0",
+    "@angular/platform-browser": "^20.0.0",
+    "@angular/router": "^20.0.0",
+    "@ionic/angular": "^8.0.0",
+    "ionicons": "^7.4.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.6.0",
+    "zone.js": "~0.15.0"
+  },
+  "devDependencies": {
+    "@angular-devkit/build-angular": "^20.0.0",
+    "@angular/cli": "^20.0.0",
+    "@angular/compiler-cli": "^20.0.0",
+    "@ionic/cli": "^7.2.0",
+    "typescript": "~5.8.0"
+  }
+}

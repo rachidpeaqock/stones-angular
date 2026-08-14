@@ -1,0 +1,154 @@
+/* ============================================================
+   Shared modal / form styles (buttons, sheet, inputs).
+   Used by reason, rebaseline, milestone-form, delete modals.
+   ============================================================ */
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 7vh 16px 16px;
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: oklch(0.3 0.02 258 / 0.42);
+  backdrop-filter: blur(2px);
+  animation: mcFade 0.12s ease;
+}
+
+.sheet {
+  position: relative;
+  width: 560px;
+  max-width: 100%;
+  box-shadow: var(--sh-3);
+  overflow: hidden;
+  animation: mcPop 0.14s ease;
+  background: var(--surface);
+}
+.sheet.narrow { width: 480px; }
+.sheet.slim { width: 420px; }
+
+@keyframes mcFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes mcPop { from { opacity: 0; transform: translateY(6px) scale(.99); } to { opacity: 1; transform: none; } }
+
+/* header */
+.head {
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.hic {
+  width: 38px; height: 38px; border-radius: 10px; flex: none;
+  background: var(--primary-weak); color: var(--primary);
+  display: flex; align-items: center; justify-content: center; font-size: 20px;
+}
+.hic.warn { background: var(--amber-bg); color: var(--amber-text); }
+.htxt { flex: 1; min-width: 0; }
+.htxt h3 { font-size: 17px; margin-top: 2px; }
+.hsub { font-size: 12.5px; color: var(--ink-3); margin-top: 2px; }
+.x {
+  border: none; background: transparent; cursor: pointer; color: var(--ink-2);
+  padding: 6px; border-radius: var(--r); font-size: 18px; display: flex;
+}
+.x:hover { background: var(--surface-2); }
+
+/* body */
+.body {
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: 64vh;
+  overflow: auto;
+}
+
+.dgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.dcard { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 11px 14px; }
+.dval { font-size: 16px; font-weight: 600; margin-top: 3px; }
+
+.field { display: flex; flex-direction: column; }
+.label { font-size: 12px; font-weight: 600; color: var(--ink-2); letter-spacing: 0.01em; margin-bottom: 8px; }
+.req { color: var(--red-text); }
+.opt { color: var(--ink-3); font-weight: 600; }
+
+.input, .select {
+  height: 38px; padding: 0 12px; border: 1px solid var(--border-2); border-radius: var(--r);
+  background: var(--surface); color: var(--ink); font-family: var(--font-sans); font-size: 14px; width: 100%;
+}
+.input.mono { font-family: var(--font-mono); }
+.input:focus, .select:focus, textarea:focus { outline: none; border-color: var(--primary); box-shadow: var(--ring); }
+textarea {
+  width: 100%; border-radius: 10px; border: 1px solid var(--border-2); padding: 10px 12px;
+  font-family: var(--font-sans); font-size: 14px; resize: none;
+}
+
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.chips { display: flex; gap: 6px; }
+.chip-btn {
+  height: 30px; padding: 0 10px; border-radius: var(--r); border: 1px solid var(--border-2);
+  background: var(--surface); color: var(--ink-2); font-family: var(--font-sans); font-size: 12.5px;
+  font-weight: 600; cursor: pointer;
+}
+.chip-btn.on { border-color: var(--primary); color: var(--primary); background: var(--primary-weak); }
+
+.varbox {
+  border: 1px solid; border-radius: 12px; padding: 16px 18px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.varsub { font-size: 12.5px; color: var(--ink-2); margin-top: 3px; }
+.varnum { text-align: right; }
+.varnum .big { font-size: 38px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
+.varword { font-size: 13px; font-weight: 600; }
+
+.impact {
+  display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--ink-2);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px;
+}
+
+.rgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.rbtn {
+  height: 64px; border-radius: 10px; cursor: pointer; font-family: var(--font-sans);
+  font-size: 12.5px; font-weight: 600; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 6px; padding: 4px; border: 1.5px solid;
+  text-align: center; line-height: 1.15;
+}
+.rdot { width: 11px; height: 11px; border-radius: 50%; }
+
+.hint { font-size: 13px; color: var(--ink-3); text-align: center; }
+
+/* footer */
+.foot {
+  padding: 14px 22px; border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--surface-2);
+}
+.foot-note { font-size: 11.5px; color: var(--ink-3); display: flex; align-items: center; gap: 6px; }
+.foot-btns { display: flex; gap: 10px; }
+.foot.end { justify-content: flex-end; }
+
+/* buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 36px; padding: 0 16px; border-radius: var(--r); border: 1px solid var(--border-2);
+  background: var(--surface); color: var(--ink); font-family: var(--font-sans); font-size: 13.5px;
+  font-weight: 600; cursor: pointer;
+}
+.btn:hover { background: var(--surface-2); border-color: var(--ink-3); }
+.btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn.primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+.btn.danger { background: var(--red); border-color: var(--red); color: #fff; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* center variant (delete confirm) */
+.center { padding: 24px 24px 20px; text-align: center; }
+.center .cic {
+  width: 52px; height: 52px; border-radius: 50%; background: var(--red-bg); color: var(--red-text);
+  display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; font-size: 26px;
+}
+.center h3 { font-size: 17px; }
+.center p { font-size: 13.5px; color: var(--ink-2); margin: 8px 0 0; }

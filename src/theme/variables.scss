@@ -1,0 +1,44 @@
+/* ============================================================
+   Ionic theme variables — mapped to the Milestone Command palette.
+   Ionic reads these CSS custom properties for its components.
+   ============================================================ */
+:root {
+  /* Ionic primary → command blue */
+  --ion-color-primary: #2f5fb3;
+  --ion-color-primary-rgb: 47, 95, 179;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #294f96;
+  --ion-color-primary-tint: #456fbb;
+
+  /* success / warning / danger → RAG */
+  --ion-color-success: #2f9e5f;
+  --ion-color-success-rgb: 47, 158, 95;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-shade: #298a53;
+  --ion-color-success-tint: #44a86f;
+
+  --ion-color-warning: #d9971f;
+  --ion-color-warning-rgb: 217, 151, 31;
+  --ion-color-warning-contrast: #ffffff;
+  --ion-color-warning-shade: #bf851b;
+  --ion-color-warning-tint: #dda135;
+
+  --ion-color-danger: #d0433a;
+  --ion-color-danger-rgb: 208, 67, 58;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-shade: #b73b33;
+  --ion-color-danger-tint: #d5564e;
+
+  /* neutrals */
+  --ion-background-color: #f7f8fa;
+  --ion-background-color-rgb: 247, 248, 250;
+  --ion-text-color: #2a2f3a;
+  --ion-text-color-rgb: 42, 47, 58;
+
+  --ion-toolbar-background: #ffffff;
+  --ion-item-background: #ffffff;
+  --ion-card-background: #ffffff;
+
+  --ion-font-family: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}

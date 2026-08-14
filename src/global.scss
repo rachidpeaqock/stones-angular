@@ -1,0 +1,117 @@
+/* ============================================================
+   MILESTONE COMMAND — global design tokens & base styles
+   Ported from the original design system (tokens.css).
+   Enterprise, calm, data-dense. IBM Plex Sans / Mono.
+   ============================================================ */
+@import '@ionic/angular/css/core.css';
+@import '@ionic/angular/css/normalize.css';
+@import '@ionic/angular/css/structure.css';
+@import '@ionic/angular/css/typography.css';
+
+:root {
+  /* ---- Brand / primary (command blue) ---- */
+  --primary:        oklch(0.50 0.13 256);
+  --primary-hover:  oklch(0.44 0.13 256);
+  --primary-press:  oklch(0.38 0.12 256);
+  --primary-weak:   oklch(0.95 0.03 256);
+  --primary-weak-2: oklch(0.90 0.05 256);
+  --on-primary:     #ffffff;
+
+  /* ---- Neutrals (cool slate) ---- */
+  --bg:        oklch(0.984 0.003 256);
+  --surface:   #ffffff;
+  --surface-2: oklch(0.972 0.004 256);
+  --surface-3: oklch(0.955 0.005 256);
+  --border:    oklch(0.915 0.006 256);
+  --border-2:  oklch(0.86 0.008 256);
+  --ink:       oklch(0.28 0.02 258);
+  --ink-2:     oklch(0.46 0.018 258);
+  --ink-3:     oklch(0.60 0.014 258);
+
+  /* ---- RAG ---- */
+  --green:        oklch(0.62 0.12 152);
+  --green-text:   oklch(0.46 0.11 152);
+  --green-bg:     oklch(0.95 0.04 152);
+  --green-border: oklch(0.86 0.07 152);
+
+  --amber:        oklch(0.74 0.135 73);
+  --amber-text:   oklch(0.52 0.12 60);
+  --amber-bg:     oklch(0.95 0.05 75);
+  --amber-border: oklch(0.85 0.10 75);
+
+  --red:          oklch(0.585 0.19 27);
+  --red-text:     oklch(0.52 0.19 27);
+  --red-bg:       oklch(0.955 0.035 27);
+  --red-border:   oklch(0.87 0.09 27);
+
+  --neutral:        oklch(0.62 0.012 258);
+  --neutral-text:   oklch(0.46 0.014 258);
+  --neutral-bg:     oklch(0.955 0.004 258);
+  --neutral-border: oklch(0.88 0.006 258);
+
+  --late:  var(--red-text);
+  --ahead: oklch(0.50 0.11 240);
+  --onplan: var(--ink-2);
+
+  /* ---- Type ---- */
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* ---- Spacing ---- */
+  --su: 4px;
+  --s1: calc(var(--su) * 1);  --s2: calc(var(--su) * 2);  --s3: calc(var(--su) * 3);
+  --s4: calc(var(--su) * 4);  --s5: calc(var(--su) * 5);  --s6: calc(var(--su) * 6);
+  --s8: calc(var(--su) * 8);  --s10: calc(var(--su) * 10); --s12: calc(var(--su) * 12);
+  --s16: calc(var(--su) * 16);
+
+  --r-sm: 5px; --r: 8px; --r-lg: 12px; --r-pill: 999px;
+
+  --sh-1: 0 1px 2px oklch(0.4 0.02 258 / 0.06), 0 1px 1px oklch(0.4 0.02 258 / 0.04);
+  --sh-2: 0 2px 4px oklch(0.4 0.02 258 / 0.06), 0 4px 12px oklch(0.4 0.02 258 / 0.07);
+  --sh-3: 0 8px 24px oklch(0.35 0.02 258 / 0.12), 0 2px 8px oklch(0.35 0.02 258 / 0.08);
+  --ring: 0 0 0 3px oklch(0.50 0.13 256 / 0.28);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-sans); font-size: 14px; line-height: 1.45;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+
+.mono, .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.tnum { font-variant-numeric: tabular-nums; }
+
+h1, h2, h3, h4 { margin: 0; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
+
+.muted { color: var(--ink-3); }
+.eyebrow {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.09em;
+  text-transform: uppercase; color: var(--ink-3);
+}
+
+/* ---- cards / surfaces used in custom layouts ---- */
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-lg); box-shadow: var(--sh-1);
+}
+.card-pad { padding: var(--s5); }
+
+/* ---- variance text ---- */
+.var { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+.var--late  { color: var(--late); }
+.var--ahead { color: var(--ahead); }
+.var--onplan{ color: var(--onplan); }
+
+/* ---- scrollbars ---- */
+.scrollarea { scrollbar-width: thin; scrollbar-color: var(--border-2) transparent; }
+.scrollarea::-webkit-scrollbar { width: 10px; height: 10px; }
+.scrollarea::-webkit-scrollbar-thumb { background: var(--border-2); border-radius: 6px; border: 3px solid var(--surface); }
+
+::selection { background: var(--primary-weak-2); }
+
+/* Ionic component nudges for the enterprise look */
+ion-content { --background: var(--bg); }
+ion-toolbar { --border-color: var(--border); }

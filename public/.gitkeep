@@ -1,0 +1,2 @@
+# Placeholder so the Angular build's asset glob (public/**/*) resolves.
+# Drop favicon.ico, logos, or other static assets here.
